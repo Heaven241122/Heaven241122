@@ -1,0 +1,238 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" role="img" aria-label="Diagram alur data nyata: Sensor ke ESP8266 dan PLC CP1E lewat optocoupler dan ESP32 menuju MQTT, Node-RED, dan Dashboard" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace">
+  <defs>
+    <radialGradient id="bgGlow1" cx="0.16" cy="0.32" r="0.45">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.11"/>
+      <stop offset="1" stop-color="#0a0e14" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bgGlow2" cx="0.62" cy="0.56" r="0.42">
+      <stop offset="0" stop-color="#34d399" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#0a0e14" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bgGlow3" cx="0.24" cy="0.82" r="0.38">
+      <stop offset="0" stop-color="#a78bfa" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#0a0e14" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="dashBorder" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#34d399"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <pattern id="pcbGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1" fill="#1f2a37" opacity="0.65"/>
+    </pattern>
+    <filter id="pktGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .tail-a {
+      stroke-dasharray: 28 202;
+      animation: tailA 2.6s linear infinite;
+    }
+    .dot-a {
+      stroke-dasharray: 1.5 228.5;
+      animation: dotA 2.6s linear infinite;
+    }
+    .tail-b {
+      stroke-dasharray: 28 202;
+      animation: tailA 2.6s linear -0.95s infinite;
+    }
+    .dot-b {
+      stroke-dasharray: 1.5 228.5;
+      animation: dotA 2.6s linear -0.95s infinite;
+    }
+    .tail-c {
+      stroke-dasharray: 22 110;
+      animation: tailC 1.5s linear -0.25s infinite;
+    }
+    .dot-c {
+      stroke-dasharray: 1.5 130.5;
+      animation: dotC 1.5s linear -0.25s infinite;
+    }
+    .led-c { animation: blink 2.2s ease-in-out infinite; }
+    .led-p { animation: blink 2.2s ease-in-out -0.7s infinite; }
+    .led-g { animation: blink 1.8s ease-in-out -1.1s infinite; }
+    .bar1 { animation: barPulse 1.8s ease-in-out infinite; }
+    .bar2 { animation: barPulse 1.8s ease-in-out -0.6s infinite; }
+    .bar3 { animation: barPulse 1.8s ease-in-out -1.2s infinite; }
+
+    @keyframes tailA {
+      from { stroke-dashoffset: 230; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes dotA {
+      from { stroke-dashoffset: 202; }
+      to { stroke-dashoffset: -28; }
+    }
+    @keyframes tailC {
+      from { stroke-dashoffset: 132; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes dotC {
+      from { stroke-dashoffset: 110; }
+      to { stroke-dashoffset: -22; }
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    @keyframes barPulse {
+      0%, 100% { opacity: 0.95; }
+      50% { opacity: 0.35; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .tail-a, .dot-a, .tail-b, .dot-b, .tail-c, .dot-c,
+      .led-c, .led-p, .led-g, .bar1, .bar2, .bar3 {
+        animation: none;
+      }
+      .tail-a, .tail-b, .tail-c { opacity: 0; }
+      .dot-a { stroke-dashoffset: 150; }
+      .dot-b { stroke-dashoffset: 90; }
+      .dot-c { stroke-dashoffset: 80; }
+    }
+  </style>
+
+  <!-- Canvas & ambient lighting -->
+  <rect width="1200" height="260" rx="16" fill="#0a0e14"/>
+  <rect width="1200" height="260" rx="16" fill="url(#pcbGrid)"/>
+  <rect width="1200" height="260" rx="16" fill="url(#bgGlow1)"/>
+  <rect width="1200" height="260" rx="16" fill="url(#bgGlow2)"/>
+  <rect width="1200" height="260" rx="16" fill="url(#bgGlow3)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="258.5" rx="15.5" fill="none" stroke="#1f2a37" stroke-width="1.5"/>
+
+  <!-- Header strip -->
+  <path d="M0 42H1200" stroke="#1f2a37" stroke-width="1"/>
+  <text x="28" y="27" font-size="15" font-weight="700" fill="#e6edf3">ALUR DATA</text>
+  <text x="118" y="27" font-size="15" fill="#7d8b9d">&#183; sensor &amp; PLC CP1E ke dashboard</text>
+
+  <circle cx="842" cy="22" r="4.5" fill="#22d3ee"/>
+  <text x="854" y="27" font-size="15" fill="#94a3b8">ESP8266</text>
+  <circle cx="946" cy="22" r="4.5" fill="#a78bfa"/>
+  <text x="958" y="27" font-size="15" fill="#94a3b8">PLC CP1E</text>
+  <circle cx="1062" cy="22" r="4.5" fill="#34d399"/>
+  <text x="1074" y="27" font-size="15" fill="#94a3b8">MQTT / Web</text>
+
+  <!-- Base PCB signal traces (drawn behind node cards) -->
+  <g fill="none" stroke="#1f2a37" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 174 96 H 566 L 601 131 H 618"/>
+    <path d="M 174 194 H 566 L 601 159 H 618"/>
+    <path d="M 756 145 H 1020"/>
+  </g>
+  <g fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.55">
+    <path d="M 174 96 H 566 L 601 131 H 618" stroke="#22d3ee"/>
+    <path d="M 174 194 H 566 L 601 159 H 618" stroke="#a78bfa"/>
+    <path d="M 756 145 H 1020" stroke="#34d399"/>
+  </g>
+
+  <!-- Animated data packets along traces -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#pktGlow)">
+    <!-- Branch 1: Sensor -> ESP8266 -> MQTT -->
+    <path d="M 174 96 H 566 L 601 131 H 618" pathLength="460" stroke="#22d3ee" stroke-width="3.2" opacity="0.6" class="tail-a"/>
+    <path d="M 174 96 H 566 L 601 131 H 618" pathLength="460" stroke="#e6edf3" stroke-width="7.5" class="dot-a"/>
+
+    <!-- Branch 2: PLC CP1E -> Optocoupler -> ESP32 -> MQTT -->
+    <path d="M 174 194 H 566 L 601 159 H 618" pathLength="460" stroke="#a78bfa" stroke-width="3.2" opacity="0.65" class="tail-b"/>
+    <path d="M 174 194 H 566 L 601 159 H 618" pathLength="460" stroke="#e6edf3" stroke-width="7.5" class="dot-b"/>
+
+    <!-- Shared pipeline: MQTT -> Node-RED -> Dashboard -->
+    <path d="M 756 145 H 1020" pathLength="264" stroke="#34d399" stroke-width="3.2" opacity="0.65" class="tail-c"/>
+    <path d="M 756 145 H 1020" pathLength="264" stroke="#e6edf3" stroke-width="7.5" class="dot-c"/>
+  </g>
+
+  <!-- Trace protocol labels -->
+  <text x="287" y="83" text-anchor="middle" font-size="15" fill="#22d3ee">GPIO / I2C</text>
+  <text x="572" y="150" text-anchor="middle" font-size="15" fill="#94a3b8">WiFi</text>
+  <text x="786" y="131" text-anchor="middle" font-size="15" fill="#34d399">topic</text>
+  <text x="991" y="131" text-anchor="middle" font-size="15" fill="#22d3ee">WS</text>
+
+  <!-- Node 1A: Sensor -->
+  <g>
+    <rect x="28" y="58" width="146" height="76" rx="10" fill="#0f1720" stroke="#22d3ee" stroke-width="1.75"/>
+    <circle cx="158" cy="72" r="3.5" fill="#22d3ee" class="led-c"/>
+    <text x="101" y="93" text-anchor="middle" font-size="18" font-weight="700" fill="#e6edf3">Sensor</text>
+    <text x="101" y="117" text-anchor="middle" font-size="15" fill="#94a3b8">DHT11 &#183; I/O</text>
+  </g>
+
+  <!-- Node 1B: ESP8266 -->
+  <g>
+    <rect x="400" y="58" width="142" height="76" rx="10" fill="#0f1720" stroke="#22d3ee" stroke-width="1.75"/>
+    <circle cx="526" cy="72" r="3.5" fill="#22d3ee" class="led-c"/>
+    <text x="471" y="93" text-anchor="middle" font-size="18" font-weight="700" fill="#22d3ee">ESP8266</text>
+    <text x="471" y="117" text-anchor="middle" font-size="15" fill="#94a3b8">WiFi &#183; MCU</text>
+  </g>
+
+  <!-- Node 2A: PLC CP1E -->
+  <g>
+    <rect x="28" y="156" width="146" height="76" rx="10" fill="#0f1720" stroke="#a78bfa" stroke-width="1.75"/>
+    <circle cx="158" cy="170" r="3.5" fill="#a78bfa" class="led-p"/>
+    <text x="101" y="191" text-anchor="middle" font-size="18" font-weight="700" fill="#e6edf3">PLC CP1E</text>
+    <text x="101" y="215" text-anchor="middle" font-size="15" fill="#94a3b8">I/O 24V DC</text>
+  </g>
+
+  <!-- Node 2B: Optocoupler -->
+  <g>
+    <rect x="208" y="156" width="158" height="76" rx="10" fill="#0f1720" stroke="#a78bfa" stroke-width="1.75" stroke-dasharray="7 4"/>
+    <path d="M220 163V225" stroke="#a78bfa" stroke-width="1" opacity="0.35" stroke-dasharray="3 3"/>
+    <path d="M354 163V225" stroke="#22d3ee" stroke-width="1" opacity="0.35" stroke-dasharray="3 3"/>
+    <text x="287" y="191" text-anchor="middle" font-size="17" font-weight="700" fill="#a78bfa">Optocoupler</text>
+    <text x="287" y="215" text-anchor="middle" font-size="15" fill="#94a3b8">PC817 isolasi</text>
+  </g>
+
+  <!-- Node 2C: ESP32 -->
+  <g>
+    <rect x="400" y="156" width="142" height="76" rx="10" fill="#0f1720" stroke="#a78bfa" stroke-width="1.75"/>
+    <circle cx="526" cy="170" r="3.5" fill="#a78bfa" class="led-p"/>
+    <text x="471" y="191" text-anchor="middle" font-size="18" font-weight="700" fill="#a78bfa">ESP32</text>
+    <text x="471" y="215" text-anchor="middle" font-size="15" fill="#94a3b8">WiFi &#183; bridge</text>
+  </g>
+
+  <!-- Node 3: MQTT Broker -->
+  <g>
+    <rect x="618" y="101" width="138" height="88" rx="12" fill="#0f1720" stroke="#34d399" stroke-width="2"/>
+    <circle cx="740" cy="116" r="4" fill="#34d399" class="led-g"/>
+    <text x="687" y="141" text-anchor="middle" font-size="19" font-weight="700" fill="#34d399">MQTT</text>
+    <text x="687" y="168" text-anchor="middle" font-size="15" fill="#94a3b8">Mosquitto</text>
+  </g>
+
+  <!-- Node 4: Node-RED -->
+  <g>
+    <rect x="816" y="101" width="146" height="88" rx="12" fill="#0f1720" stroke="#34d399" stroke-width="1.75"/>
+    <circle cx="946" cy="116" r="3.5" fill="#34d399" class="led-g"/>
+    <text x="889" y="141" text-anchor="middle" font-size="18" font-weight="700" fill="#e6edf3">Node-RED</text>
+    <text x="889" y="168" text-anchor="middle" font-size="15" fill="#94a3b8">alur &amp; aksi</text>
+  </g>
+
+  <!-- Node 5: Dashboard -->
+  <g>
+    <rect x="1020" y="101" width="152" height="88" rx="12" fill="#0f1720" stroke="url(#dashBorder)" stroke-width="2"/>
+    <rect x="1144" y="114" width="4" height="7" rx="1" fill="#34d399" class="bar1"/>
+    <rect x="1151" y="109" width="4" height="12" rx="1" fill="#22d3ee" class="bar2"/>
+    <rect x="1158" y="112" width="4" height="9" rx="1" fill="#a78bfa" class="bar3"/>
+    <text x="1096" y="143" text-anchor="middle" font-size="18" font-weight="700" fill="#22d3ee">Dashboard</text>
+    <text x="1096" y="169" text-anchor="middle" font-size="15" fill="#94a3b8">web &#183; live</text>
+  </g>
+
+  <!-- Directional arrowheads & solder pads -->
+  <g>
+    <circle cx="174" cy="96" r="3.2" fill="#22d3ee"/>
+    <polygon points="399,96 389,90 389,102" fill="#22d3ee"/>
+    <circle cx="542" cy="96" r="3.2" fill="#22d3ee"/>
+    <polygon points="617,131 607,125 607,137" fill="#22d3ee"/>
+
+    <circle cx="174" cy="194" r="3.2" fill="#a78bfa"/>
+    <polygon points="207,194 197,188 197,200" fill="#a78bfa"/>
+    <circle cx="366" cy="194" r="3.2" fill="#a78bfa"/>
+    <polygon points="399,194 389,188 389,200" fill="#a78bfa"/>
+    <circle cx="542" cy="194" r="3.2" fill="#a78bfa"/>
+    <polygon points="617,159 607,153 607,165" fill="#a78bfa"/>
+
+    <circle cx="756" cy="145" r="3.2" fill="#34d399"/>
+    <polygon points="815,145 805,139 805,151" fill="#34d399"/>
+    <circle cx="962" cy="145" r="3.2" fill="#34d399"/>
+    <polygon points="1019,145 1009,139 1009,151" fill="#22d3ee"/>
+  </g>
+</svg>
